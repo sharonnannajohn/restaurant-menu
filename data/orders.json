@@ -1,0 +1,30 @@
+[
+  {
+    "orderId": "O101",
+    "customerId": "C101",
+    "restaurantId": "R101",
+    "items": [
+      {
+        "itemId": "M101",
+        "quantity": 2,
+        "price": 150
+      }
+    ],
+    "totalAmount": 300,
+    "orderStatus": "Delivered"
+  },
+  {
+    "orderId": "O102",
+    "customerId": "C101",
+    "restaurantId": "R101",
+    "items": [
+      {
+        "itemId": "M101",
+        "quantity": 1,
+        "price": 150
+      }
+    ],
+    "totalAmount": 150,
+    "orderStatus": "Cancelled"
+  }
+]
