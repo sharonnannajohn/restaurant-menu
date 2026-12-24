@@ -1,31 +1,31 @@
 # Food Ordering and Restaurant Management API
 
-A RESTful API built using Node.js and Express.js to manage restaurants, menus, customers, food orders, order tracking, and simulated payments.
+A RESTful backend API built using Node.js and Express.js to manage restaurants, menus, customers, food orders, order tracking, and simulated payments.
 
 ## Project Overview
 
-This project aims to develop a backend system for a food ordering platform. It provides API endpoints for managing restaurant information, menu items, customers, orders, and payments.
+This project implements the backend functionality of a food ordering platform. It provides REST API endpoints for managing restaurant information, menu items, customers, orders, and payment transactions.
 
-There is no frontend. API functionality will be tested using Postman.
+The application uses JSON files for data storage and does not include a frontend. API functionality is tested using Postman.
 
 ## Tech Stack
 
-- Node.js
-- Express.js
-- JavaScript
-- JSON file-based storage
-- Postman
-- Git and GitHub
+- **Runtime:** Node.js
+- **Framework:** Express.js
+- **Language:** JavaScript
+- **Module System:** CommonJS
+- **Data Storage:** JSON file-based storage
+- **API Testing:** Postman
+- **Version Control:** Git and GitHub
 
 ## Project Structure
 
 ```text
 restaurant-menu/
-├── routes/
 ├── controllers/
+├── routes/
 ├── services/
 ├── data/
-├── middleware/
 ├── utils/
 ├── server.js
 ├── package.json
@@ -34,7 +34,7 @@ restaurant-menu/
 └── README.md
 ```
 
-## Team Responsibilities
+## Features and Team Responsibilities
 
 | Member | Responsibility |
 |---|---|
@@ -42,6 +42,58 @@ restaurant-menu/
 | Member 2 | Customer Management and Order Creation |
 | Member 3 | Order Tracking and Status Management |
 | Member 4 | Payment Management and Integration |
+
+### Main Features
+
+- Restaurant registration and retrieval.
+- Menu item creation, retrieval, filtering, and updating.
+- Customer registration and retrieval.
+- Food order creation and automatic price calculation.
+- Order retrieval and status management.
+- Simulated payment processing with success and failure outcomes.
+- Payment retrieval using order IDs.
+- Input validation and error handling.
+- Event-driven payment notifications using EventEmitter.
+
+## API Endpoints
+
+### Restaurant Management
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/restaurants` | Register a restaurant |
+| GET | `/api/restaurants` | Retrieve all restaurants |
+| GET | `/api/restaurants/:id` | Retrieve a restaurant by ID |
+
+### Menu Management
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/menu-items` | Create a menu item |
+| GET | `/api/menu-items` | Retrieve and filter menu items |
+| PUT | `/api/menu-items/:id` | Update a menu item |
+
+### Customer Management and Order Creation
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/customers` | Register a customer |
+| GET | `/api/customers/:id` | Retrieve a customer |
+| POST | `/api/orders` | Create a food order |
+
+### Order Tracking
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/orders/:id` | Retrieve order details |
+| PATCH | `/api/orders/:id/status` | Update order status |
+
+### Payment Management
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/payments` | Process a payment |
+| GET | `/api/payments/order/:orderId` | Retrieve payments for an order |
 
 ## Getting Started
 
@@ -66,18 +118,43 @@ npm install
 ### 4. Start the server
 
 ```bash
-node server.js
+npm start
 ```
+
+The server runs on:
+
+```text
+http://localhost:3000
+```
+
+## API Testing
+
+Postman is used to test the API endpoints.
+
+The project includes testing for:
+
+- Successful restaurant and menu item creation.
+- Customer registration and order creation.
+- Order retrieval and status updates.
+- Successful and failed payment simulations.
+- Invalid inputs and error handling.
 
 ## Development Workflow
 
-Each team member works on a separate feature branch.
+Each team member initially worked on a separate feature branch:
 
 - `feature/restaurant-menu`
 - `feature/customer-order`
 - `feature/order-tracking`
 - `feature/payment-integration`
 
+The feature branches were integrated into the `main` branch using Git.
+
+GitHub was used for version control and team collaboration.
+
 ## Project Status
 
-Initial project setup completed. Feature development and integration are in progress.
+**Feature development and integration completed.**
+
+The restaurant management, menu management, customer management, order creation, order tracking, and payment management modules have been integrated into the main branch.
+
