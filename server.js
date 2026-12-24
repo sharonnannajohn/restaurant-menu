@@ -1,18 +1,27 @@
+
 const express = require("express");
 
 const app = express();
 
 app.use(express.json());
 
-// Import routes
+// Import existing routes
 const customerRoutes = require("./routes/customerRoutes");
 const orderCreationRoutes = require("./routes/orderCreationRoutes");
 const orderTrackingRoutes = require("./routes/orderTrackingRoutes");
 
-// Register routes
+// Import restaurant and menu routes
+const restaurantRoutes = require("./routes/restaurantRoutes");
+const menuRoutes = require("./routes/menuRoutes");
+
+// Register existing routes
 app.use("/api/customers", customerRoutes);
 app.use("/api/orders", orderCreationRoutes);
 app.use("/api/orders", orderTrackingRoutes);
+
+// Register restaurant and menu routes
+app.use("/api/restaurants", restaurantRoutes);
+app.use("/api/menu-items", menuRoutes);
 
 // Default route
 app.get("/", (req, res) => {
