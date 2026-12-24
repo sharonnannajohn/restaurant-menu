@@ -33,14 +33,25 @@ async function processPayment(paymentData){
     const [payments,orders]= await Promise.all([readJSONArray(PAYMENTS_PATH),readJSONArray(ORDERS_PATH)]);
     const order=orders.find((order)=> order.orderId===paymentData.orderId)
     if(!order){
-        throw new Error("Order Not Found");
+        const error=new Error("Order Not Found");
+        error.statusCode=404;
+        throw error;
 
     }
+    if (order.orderStatus==="Cancelled"){
+        const error=new Error("Cannot process payment for a cancelled order");
+        error.statusCode=400;
+        throw error;
+    }
     if(order.totalAmount!==paymentData.amount){
-        throw new Error("Payment amount does not match order total");
+        const error=new Error("Payment amount does not match order total");
+        error.statusCode=400;
+        throw error;
     }
     if(!["UPI","Cash","Card"].includes(paymentData.method)){
-        throw new Error("Invalid Payment Method");
+        const error=new Error("Invalid Payment Method");
+        error.statusCode=400;
+        throw error;
     }
     const status=process.env.PAYMENT_SIMULATION_RESULT || "Success";
     const payment={
