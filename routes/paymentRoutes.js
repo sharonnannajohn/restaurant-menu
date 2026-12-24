@@ -1,4 +1,4 @@
-const paymentController=require("../controller/paymentController");
+const paymentController=require("../controllers/paymentController");
 
 const express=require("express");
 const router=express.Router()

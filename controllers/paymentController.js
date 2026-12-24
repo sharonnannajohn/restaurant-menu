@@ -27,4 +27,4 @@ async function getPaymentsByOrderId(req, res, next){
     }
 }
 
-module.exports=[createPayment,getPaymentsByOrderId]
+module.exports={createPayment,getPaymentsByOrderId}

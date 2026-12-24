@@ -67,4 +67,4 @@ async function getPaymentsByOrderId(orderId){
     return paymentsById;
 }
 
-module.exports=[processPayment,getPaymentsByOrderId]
+module.exports={processPayment,getPaymentsByOrderId}
